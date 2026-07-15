@@ -33,7 +33,9 @@ def get_connection():
             database=pg["database"],
             user=pg["user"],
             password=pg["password"],
-            port=pg.get("port", 5432)
+            port=pg.get("port", 5432),
+            sslmode="require",
+            connect_timeout=10
         )
     else:
         return sqlite3.connect(DB_NAME, timeout=10)
